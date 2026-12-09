@@ -44,6 +44,20 @@
   .foot img{width:120px;height:120px;background:#fff;padding:6px;border:1px solid var(--line);border-radius:12px}
   .foot .txt{font-size:.82rem;color:var(--muted);max-width:300px}
   .empty{display:none;text-align:center;color:var(--muted);padding:26px}
+  .search button{font:700 .82rem/1 inherit;border:0;background:var(--pri);color:#fff;padding:10px 14px;
+      border-radius:11px;cursor:pointer;white-space:nowrap}
+  .search button:hover{background:var(--pri2)}
+  #ghits{margin:2px 0 4px}
+  #ghits .gh{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);
+      border-radius:12px;padding:9px 12px;margin-bottom:6px;font-size:.88rem}
+  #ghits .gh:hover{border-color:#bfdbfe}
+  #ghits .gh b{font-size:.8rem}
+  #ghits .gh span.src{color:#3730a3;background:var(--soft);border-radius:99px;padding:1px 8px;
+      font-size:.7rem;font-weight:700;margin-right:6px}
+  #ghits .gh .t{color:var(--muted);font-size:.84rem}
+  #ghits .all{display:inline-block;margin:2px 0 6px;color:var(--pri);font-weight:700;font-size:.86rem;
+      text-decoration:none}
+  mark{background:#fef08a;padding:0 1px;border-radius:2px}
   nav.mini{text-align:center;font-size:.8rem;color:var(--muted);margin-bottom:6px}
   nav.mini a{color:var(--pri);text-decoration:none}
 </style>
@@ -55,9 +69,11 @@
     <p>ข้อสอบ · คู่มือตำรับยา · บทเรียน · งานคลินิก — ทุกอันเปิดบนมือถือได้เลย</p>
   </header>
 
-  <div class="search">
-    <input id="q" type="search" placeholder="ค้นหา เช่น ข้อสอบ, ตำรับ 24, แล็ปกริ๊ง…" autocomplete="off">
-  </div>
+  <form class="search" action="/search.html" method="get" id="sf">
+    <input id="q" name="q" type="search" placeholder="ค้นหา เช่น ข้อสอบ, ตำรับ 24, แล็ปกริ๊ง…" autocomplete="off">
+    <button type="submit" title="ค้นหาในเนื้อหาทุกหน้า">ค้นทั้งเว็บ</button>
+  </form>
+  <div id="ghits"></div>
 
   <h2>ทำข้อสอบ</h2>
   <div class="grid" data-group>
@@ -125,6 +141,58 @@
   const empty = document.getElementById('empty');
   const cards = [...document.querySelectorAll('a.card')];
   document.getElementById('count').textContent = cards.length;
+  // ---------- ค้นหาในเนื้อหาทุกหน้า (ดัชนี /search-index.json) ----------
+  const ghits = document.getElementById('ghits');
+  let IDX = null, loadingIdx = false;
+
+  const normS = s => s.toLowerCase().replace(/[\s\u200b]+/g, '');
+  const escH = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function hl(text, terms) {
+    let out = escH(text);
+    terms.forEach(t => {
+      const re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      out = out.replace(re, '<mark>$1</mark>');
+    });
+    return out;
+  }
+
+  function gsearch(term) {
+    if (!IDX) return;
+    const t = normS(term);
+    if (t.length < 2) { ghits.innerHTML = ''; return; }
+    const terms = term.trim().split(/[\s,]+/).filter(x => x.length > 1);
+    const out = [];
+    for (const [si, head, x] of IDX.items) {
+      const nh = normS(head), nx = normS(x);
+      let sc = 0;
+      if (nh.includes(t)) sc += 30;
+      if (nx.includes(t)) sc += 22;
+      for (const w of terms) { if (nx.includes(normS(w))) sc += 6; if (nh.includes(normS(w))) sc += 10; }
+      if (sc) out.push({sc, si, head, x});
+    }
+    out.sort((a, b) => b.sc - a.sc || a.x.length - b.x.length);
+    const top = out.slice(0, 5);
+    if (!top.length) { ghits.innerHTML = ''; return; }
+    ghits.innerHTML = top.map(h => {
+      const s = IDX.sources[h.si];
+      const snip = h.x.length > 130 ? h.x.slice(0, 130) + '…' : h.x;
+      return '<a class="gh" href="' + s[2] + '"><span class="src">' + escH(s[0]) + '</span>' +
+             '<b>' + escH(h.head) + '</b><div class="t">' + hl(snip, terms) + '</div></a>';
+    }).join('') + (out.length > 5
+      ? '<a class="all" href="/search.html?q=' + encodeURIComponent(term) + '">ดูผลทั้งหมด ' +
+        out.length.toLocaleString() + ' รายการ →</a>'
+      : '');
+  }
+
+  async function ensureIdx() {
+    if (IDX || loadingIdx) return;
+    loadingIdx = true;
+    try { IDX = await (await fetch('/search-index.json', {cache: 'force-cache'})).json(); }
+    catch (e) { loadingIdx = false; return; }
+    loadingIdx = false;
+    if (q.value.trim().length >= 2) gsearch(q.value);
+  }
+
   q.addEventListener('input', () => {
     const t = q.value.trim().toLowerCase();
     let shown = 0;
@@ -139,6 +207,7 @@
       g.style.display = anyVisible ? '' : 'none';
     });
     empty.style.display = shown ? 'none' : 'block';
+    if (t.length >= 2) { ensureIdx(); gsearch(q.value); } else { ghits.innerHTML = ''; }
   });
 </script>
 </body>

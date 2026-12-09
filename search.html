@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ค้นหาทั้งเว็บ · เภสัชกรรมไทย</title>
+<meta name="description" content="ค้นหาเนื้อหาทุกหน้าของเว็บเรียนเภสัชกรรมไทย — บทที่ 1/3/4/5, ปรุงยา 28, ตำรับยา 24, ปรัชญา และคลังข้อสอบ 3,501 ข้อ">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+  :root{--bg:#f3f6fc;--card:#fff;--ink:#16213a;--muted:#64748b;--line:#e3e8f0;
+        --pri:#1d4ed8;--pri2:#1e40af;--soft:#eef2ff;--ok:#0f766e;--oksoft:#ecfdf5;
+        --warn:#b45309;--warnsoft:#fffbeb}
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px 14px 60px;font-family:"Sarabun","Noto Sans Thai",-apple-system,system-ui,sans-serif;
+       background:radial-gradient(1100px 380px at 50% -130px,#e8efff 0%,var(--bg) 60%) no-repeat,var(--bg);
+       color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+  .wrap{max-width:780px;margin:0 auto}
+  nav.mini{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+  nav.mini a{color:var(--pri);text-decoration:none;font-weight:600}
+  header{text-align:center;margin-bottom:12px}
+  h1{font-size:1.3rem;margin:0 0 2px} header p{margin:0;color:var(--muted);font-size:.86rem}
+  .search{position:sticky;top:0;z-index:40;padding:8px 0;background:linear-gradient(var(--bg) 72%,transparent)}
+  .bar{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);
+       border-radius:14px;padding:4px 6px 4px 12px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  .bar:focus-within{outline:2px solid #bfdbfe;border-color:#93c5fd}
+  .bar span{color:var(--muted);font-size:1rem}
+  .bar input{flex:1;font:inherit;border:0;outline:0;padding:9px 2px;background:transparent}
+  .bar button{border:0;background:var(--soft);color:var(--pri2);font:600 .82rem/1 inherit;padding:8px 12px;
+      border-radius:10px;cursor:pointer}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+  .chips button{font:600 .8rem/1 inherit;border:1px solid var(--line);background:var(--card);color:var(--muted);
+      padding:7px 12px;border-radius:99px;cursor:pointer}
+  .chips button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+  .meta{font-size:.8rem;color:var(--muted);margin:8px 2px 10px;min-height:1.2em}
+  .hit{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;
+       margin-bottom:8px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:.12s}
+  .hit:hover{border-color:#bfdbfe;box-shadow:0 5px 16px rgba(29,78,216,.1)}
+  .hit .h{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:.72rem;color:var(--muted);margin-bottom:3px}
+  .hit .src{background:var(--soft);color:#3730a3;font-weight:700;padding:1px 8px;border-radius:99px}
+  .hit .src.q{background:var(--warnsoft);color:var(--warn)}
+  .hit .t{font-weight:700;font-size:.94rem;display:block;margin-bottom:2px}
+  .hit .x{font-size:.86rem;color:#334155}
+  mark{background:#fef08a;color:inherit;padding:0 1px;border-radius:2px}
+  .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:.9rem}
+  .more{display:block;width:100%;font:700 .9rem/1 inherit;padding:12px;border-radius:12px;border:1px dashed #c7d7f5;
+       background:#fff;color:var(--pri);cursor:pointer;margin-top:6px}
+  footer{text-align:center;color:var(--muted);font-size:.75rem;margin-top:22px}
+  #home-pill{position:fixed;left:12px;bottom:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;
+     padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.94);border:1px solid #cbd5e1;
+     box-shadow:0 4px 14px rgba(15,23,42,.12);color:var(--pri);font:600 14px/1 'Sarabun',system-ui,sans-serif;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="mini"><a href="/">← กลับหน้าแรก</a></nav>
+  <header>
+    <h1>ค้นหาทั้งเว็บ</h1>
+    <p>ค้นในเนื้อหาทุกบท · ตำรับยา · ปรัชญา · คลังข้อสอบ 3,501 ข้อ</p>
+  </header>
+
+  <div class="search">
+    <div class="bar"><span>🔍</span>
+      <input id="q" type="search" placeholder="พิมพ์คำที่ต้องการ เช่น ลูกสลอด, ตรีผลา, รสยา 9 รส, ศิริราช…"
+             autocomplete="off" autofocus>
+      <button id="clr" type="button">ล้าง</button>
+    </div>
+    <div class="chips" id="chips">
+      <button data-f="all" aria-pressed="true">ทั้งหมด</button>
+      <button data-f="lesson" aria-pressed="false">บทเรียน</button>
+      <button data-f="phil" aria-pressed="false">ปรัชญา</button>
+      <button data-f="exam" aria-pressed="false">ข้อสอบ 3,501</button>
+    </div>
+  </div>
+
+  <div class="meta" id="meta">กำลังโหลดดัชนี…</div>
+  <div id="results"></div>
+  <button class="more" id="more" style="display:none">แสดงผลเพิ่ม</button>
+  <footer>ดัชนีสร้างจากเนื้อหาจริงของทุกหน้า · <span id="gen"></span></footer>
+</div>
+<a href="/" id="home-pill">← หน้าแรก</a>
+
+<script>
+const PAGE = 40;
+let IDX = null, QIDX = null, filter = 'all', shown = PAGE, hits = [];
+
+const norm = s => s.toLowerCase().replace(/[\s\u200b]+/g, '');
+const loose = s => norm(s).replace(/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/g, ''); // ตัดวรรณยุกต์/สระบน-ล่าง
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function loadIndex() {
+  try {
+    const r = await fetch('/search-index.json', {cache: 'force-cache'});
+    IDX = await r.json();
+    document.getElementById('gen').textContent = 'ดัชนี ' + IDX.count.toLocaleString() + ' ส่วน · อัปเดต ' + IDX.generated;
+    run();
+  } catch (e) {
+    document.getElementById('meta').textContent = 'โหลดดัชนีไม่สำเร็จ — ลองรีเฟรชอีกครั้ง';
+  }
+}
+async function loadQ() {
+  if (QIDX || !document.getElementById('q').value.trim()) return;
+  document.getElementById('meta').textContent = 'กำลังโหลดคลังข้อสอบ 3,501 ข้อ…';
+  const r = await fetch('/search-q.json', {cache: 'force-cache'});
+  const d = await r.json();
+  QIDX = d.items.map(([id, ch, x]) => [4, 'ข้อ ' + id + ' · บทที่ ' + ch, x, '/thai-pharmacy-exam/?ch=' + ch]);
+  run();
+}
+
+function score(q, head, text) {
+  const nq = norm(q), nhead = norm(head), ntext = norm(text);
+  const terms = nq.split(/[\s,]+/).filter(Boolean);
+  let sc = 0;
+  if (nhead === nq) sc += 60;
+  if (nhead.includes(nq)) sc += 34;
+  if (ntext.startsWith(nq)) sc += 20;
+  if (ntext.includes(nq)) sc += 26;
+  let all = true;
+  for (const t of terms) {
+    let hit = false;
+    if (nhead.includes(t)) { sc += 14; hit = true; }
+    if (ntext.includes(t)) { sc += 8; hit = true; }
+    if (!hit) all = false;
+  }
+  if (all && terms.length > 1) sc += 18;
+  if (sc) sc += Math.min(14, 700 / Math.max(60, ntext.length));  // ชิ้นสั้นคมกว่าชิ้นยาว
+  return sc;
+}
+
+function mark(text, q) {
+  const terms = q.trim().split(/[\s,]+/).filter(t => t.length > 1);
+  let out = esc(text);
+  for (const t of terms) {
+    const re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    out = out.replace(re, '<mark>$1</mark>');
+  }
+  return out;
+}
+
+function run() {
+  const q = document.getElementById('q').value.trim();
+  const box = document.getElementById('results'), meta = document.getElementById('meta');
+  if (!IDX) return;
+  if (!q) {
+    box.innerHTML = '<div class="empty">พิมพ์คำค้นด้านบน — ค้นได้ทั้งบทเรียน ตำรับยา ปรัชญา และข้อสอบ</div>';
+    meta.textContent = '';
+    return;
+  }
+  const pool = IDX.items.map(([si, t, x]) => {
+    const s = IDX.sources[si];
+    return {kind: s[1], src: s[0], url: s[2], t, x};
+  });
+  if (QIDX) for (const [si, t, x, u] of QIDX) pool.push({kind: 'ข้อสอบ', src: 'คลังข้อสอบ 3,501', url: u, t, x});
+
+  const want = k => filter === 'all' || filter === k;
+  hits = [];
+  for (const e of pool) {
+    if (filter === 'exam' && e.kind !== 'ข้อสอบ') continue;
+    if (filter === 'lesson' && e.kind !== 'บทเรียน') continue;
+    if (filter === 'phil' && e.kind !== 'ปรัชญา') continue;
+    if (!want(e.kind)) continue;
+    let sc = score(q, e.t, e.x);
+    if (!sc && filter !== 'exam') {
+      const lq = loose(q), lt = loose(e.t + ' ' + e.x);
+      if (lt.includes(lq)) sc = 6;                 // ค้นแบบไม่สนวรรณยุกต์
+    }
+    if (sc) hits.push({sc, ...e});
+  }
+  hits.sort((a, b) => b.sc - a.sc || a.x.length - b.x.length);
+
+  // กระจายผล: ไม่ให้แอปเดียวครองทั้งหน้า
+  const per = {}, capped = [];
+  for (const h of hits) {
+    per[h.src] = (per[h.src] || 0) + 1;
+    if (filter === 'all' && per[h.src] > 4 && hits.length > 12) continue;
+    capped.push(h);
+  }
+  hits = capped;
+  shown = PAGE;
+  render(q);
+
+  const qn = QIDX ? hits.filter(h => h.kind === 'ข้อสอบ').length : null;
+  meta.innerHTML = 'พบ <b>' + hits.length.toLocaleString() + '</b> ส่วน' +
+    (filter === 'exam' || filter === 'all' ? '' : '') +
+    (QIDX ? '' : ' · <a href="#" id="loadq" style="color:var(--pri)">รวมข้อสอบ 3,501 ข้อด้วย?</a>');
+  const lq = document.getElementById('loadq');
+  if (lq) lq.onclick = ev => { ev.preventDefault(); loadQ(); };
+}
+
+function render(q) {
+  const box = document.getElementById('results');
+  if (!hits.length) {
+    box.innerHTML = '<div class="empty">ไม่พบ “' + esc(q) + '”<br><span style="font-size:.82rem">ลองพิมพ์สั้นลง หรือใช้คำอื่น</span></div>';
+    document.getElementById('more').style.display = 'none';
+    return;
+  }
+  box.innerHTML = hits.slice(0, shown).map(h => {
+    const isQ = h.kind === 'ข้อสอบ';
+    const snip = h.x.length > 220 ? h.x.slice(0, 220) + '…' : h.x;
+    return '<a class="hit" href="' + h.url + '">' +
+      '<div class="h"><span class="src' + (isQ ? ' q' : '') + '">' + esc(h.src) + '</span>' +
+      '<span>' + esc(h.t) + '</span></div>' +
+      '<div class="x">' + mark(snip, q) + '</div></a>';
+  }).join('');
+  const m = document.getElementById('more');
+  m.style.display = hits.length > shown ? 'block' : 'none';
+  m.textContent = 'แสดงผลเพิ่ม (' + (hits.length - shown) + ' ที่เหลือ)';
+}
+
+const q = document.getElementById('q');
+let t0;
+q.addEventListener('input', () => {
+  clearTimeout(t0);
+  t0 = setTimeout(() => {
+    if (filter === 'exam' && !QIDX) loadQ(); else run();
+  }, 160);
+  const u = new URL(location); u.searchParams.set('q', q.value); history.replaceState(null, '', u);
+});
+document.getElementById('clr').onclick = () => { q.value = ''; run(); q.focus(); };
+document.getElementById('more').onclick = () => { shown += PAGE; render(q.value.trim()); };
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  [...document.querySelectorAll('#chips button')].forEach(x => x.setAttribute('aria-pressed', x === b));
+  filter = b.dataset.f;
+  if (filter === 'exam' && !QIDX) { loadQ(); return; }
+  run();
+});
+
+const initial = new URLSearchParams(location.search).get('q');
+if (initial) q.value = initial;
+loadIndex();
+</script>
+</body>
+</html>
