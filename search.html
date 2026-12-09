@@ -123,6 +123,7 @@ function score(q, head, text) {
   }
   if (all && terms.length > 1) sc += 18;
   if (sc) sc += Math.min(14, 700 / Math.max(60, ntext.length));  // ชิ้นสั้นคมกว่าชิ้นยาว
+  if (sc && /^(หน้าแรกของแอป|เนื้อหาในแอป)$/.test(head)) sc -= 12;   // กันหัวข้อเบ็ดเตล็ดครองผล
   return sc;
 }
 
