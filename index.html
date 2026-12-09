@@ -167,22 +167,22 @@
     if (t.length < 2) { ghits.innerHTML = ''; return; }
     const terms = term.trim().split(/[\s,]+/).filter(x => x.length > 1);
     const out = [];
-    for (const [si, head, x] of IDX.items) {
-      const nh = normS(head), nx = normS(x);
+    for (const [si, head] of IDX.items) {
+      const nh = normS(head);
       let sc = 0;
-      if (nh.includes(t)) sc += 30;
-      if (nx.includes(t)) sc += 22;
-      for (const w of terms) { if (nx.includes(normS(w))) sc += 6; if (nh.includes(normS(w))) sc += 10; }
-      if (sc) out.push({sc, si, head, x});
+      if (nh === t) sc += 46;
+      else if (nh.startsWith(t)) sc += 30;
+      else if (nh.includes(t)) sc += 20;
+      for (const w of terms) if (nh.includes(normS(w))) sc += 8;
+      if (sc) out.push({sc, si, head});
     }
-    out.sort((a, b) => b.sc - a.sc || a.x.length - b.x.length);
+    out.sort((a, b) => b.sc - a.sc || a.head.length - b.head.length);
     const top = out.slice(0, 5);
     if (!top.length) { ghits.innerHTML = ''; return; }
     ghits.innerHTML = top.map(h => {
       const s = IDX.sources[h.si];
-      const snip = h.x.length > 130 ? h.x.slice(0, 130) + '…' : h.x;
       return '<a class="gh" href="' + s[2] + '"><span class="src">' + escH(s[0]) + '</span>' +
-             '<b>' + escH(h.head) + '</b><div class="t">' + hl(snip, terms) + '</div></a>';
+             '<b>' + hl(h.head, terms) + '</b></a>';
     }).join('') + (out.length > 5
       ? '<a class="all" href="/search.html?q=' + encodeURIComponent(term) + '">ดูผลทั้งหมด ' +
         out.length.toLocaleString() + ' รายการ →</a>'
@@ -192,7 +192,7 @@
   async function ensureIdx() {
     if (IDX || loadingIdx) return;
     loadingIdx = true;
-    try { IDX = await (await fetch('/search-index.json', {cache: 'force-cache'})).json(); }
+    try { IDX = await (await fetch('/search-index-lite.json', {cache: 'force-cache'})).json(); }
     catch (e) { loadingIdx = false; return; }
     loadingIdx = false;
     if (q.value.trim().length >= 2) gsearch(q.value);

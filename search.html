@@ -89,7 +89,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','
 
 async function loadIndex() {
   try {
-    const r = await fetch('/search-index.json', {cache: 'force-cache'});
+    const r = await fetch('/search-index.json');
     IDX = await r.json();
     document.getElementById('gen').textContent = 'ดัชนี ' + IDX.count.toLocaleString() + ' ส่วน · อัปเดต ' + IDX.generated;
     run();
@@ -100,7 +100,7 @@ async function loadIndex() {
 async function loadQ() {
   if (QIDX || !document.getElementById('q').value.trim()) return;
   document.getElementById('meta').textContent = 'กำลังโหลดคลังข้อสอบ 3,501 ข้อ…';
-  const r = await fetch('/search-q.json', {cache: 'force-cache'});
+  const r = await fetch('/search-q.json');
   const d = await r.json();
   QIDX = d.items.map(([id, ch, x]) => [4, 'ข้อ ' + id + ' · บทที่ ' + ch, x, '/thai-pharmacy-exam/?ch=' + ch]);
   run();
