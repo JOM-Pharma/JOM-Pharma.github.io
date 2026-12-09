@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เภสัชกรรมไทย · รวมแอปเรียนของปฏิภาณ</title>
+<meta name="description" content="รวมแอปทบทวนและคู่มือเภสัชกรรมไทย (แพทย์แผนไทย) — ข้อสอบ คู่มือตำรับยา บทเรียน และคลินิก">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+  :root{
+    --bg:#f3f6fc; --card:#fff; --ink:#16213a; --muted:#64748b; --line:#e3e8f0;
+    --pri:#1d4ed8; --pri2:#1e40af; --soft:#eef2ff; --ok:#0f766e; --oksoft:#ecfdf5;
+    --warn:#b45309; --warnsoft:#fffbeb; --clinic:#7c2d12; --clinicsft:#fff7ed;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;padding:20px 16px 40px;font-family:"Sarabun","Noto Sans Thai",-apple-system,system-ui,sans-serif;
+       background:radial-gradient(1200px 400px at 50% -120px,#e8efff 0%,var(--bg) 60%) no-repeat,var(--bg);
+       color:var(--ink);line-height:1.6}
+  .wrap{max-width:780px;margin:0 auto}
+  header{text-align:center;margin-bottom:22px}
+  h1{font-size:1.5rem;margin:0 0 6px;letter-spacing:-.01em}
+  header p{margin:0;color:var(--muted);font-size:.92rem}
+  .search{display:flex;gap:8px;margin:18px 0 6px}
+  .search input{flex:1;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;
+       background:var(--card);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .search input:focus{outline:2px solid #bfdbfe;border-color:#93c5fd}
+  h2{font-size:.95rem;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+     margin:26px 4px 10px}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+      border-radius:16px;padding:15px 16px;box-shadow:0 1px 3px rgba(15,23,42,.05);transition:.15s}
+  a.card:hover{border-color:#bfdbfe;box-shadow:0 6px 20px rgba(29,78,216,.12);transform:translateY(-1px)}
+  .card .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .card .name{font-weight:700;font-size:1.02rem}
+  .card .desc{color:var(--muted);font-size:.88rem;margin:0}
+  .tag{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:#3730a3;white-space:nowrap}
+  .tag.ok{background:var(--oksoft);color:var(--ok)}
+  .tag.warn{background:var(--warnsoft);color:var(--warn)}
+  .tag.clinic{background:var(--clinicsft);color:var(--clinic)}
+  .foot{margin-top:26px;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;
+        border-top:1px solid var(--line);padding-top:18px}
+  .foot img{width:120px;height:120px;background:#fff;padding:6px;border:1px solid var(--line);border-radius:12px}
+  .foot .txt{font-size:.82rem;color:var(--muted);max-width:300px}
+  .empty{display:none;text-align:center;color:var(--muted);padding:26px}
+  nav.mini{text-align:center;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+  nav.mini a{color:var(--pri);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>เภสัชกรรมไทย · รวมแอปเรียน</h1>
+    <p>ข้อสอบ · คู่มือตำรับยา · บทเรียน · งานคลินิก — ทุกอันเปิดบนมือถือได้เลย</p>
+  </header>
+
+  <div class="search">
+    <input id="q" type="search" placeholder="ค้นหา เช่น ข้อสอบ, ตำรับ 24, แล็ปกริ๊ง…" autocomplete="off">
+  </div>
+
+  <h2>ทำข้อสอบ</h2>
+  <div class="grid" data-group>
+    <a class="card" href="https://jom-pharma.github.io/thai-pharmacy-exam/" data-k="ข้อสอบ คลัง เภสัชกรรม เล่มสีเขียว ชุดละ 30 สุ่ม 10 20 50 ทั้งคลัง บทที่ 1-6">
+      <div class="top"><span class="name">คลังข้อสอบเภสัชกรรมไทย</span><span class="tag ok">ใหม่</span></div>
+      <p class="desc">2,964 ข้อ · เลือกจำนวนข้อต่อชุดได้ (10/20/30/50/ทั้งคลัง) · ไม่ซ้ำจนหมุนครบคลัง · ทำต่อได้</p>
+    </a>
+    <a class="card" href="https://jom-pharma.github.io/quiz-24-tamrab-1000/" data-k="ข้อสอบ 24 ตำรับ 1000 ข้อ สุ่ม 30">
+      <div class="top"><span class="name">24 ตำรับยา · คลัง 1,000 ข้อ</span><span class="tag">สุ่ม 30</span></div>
+      <p class="desc">สุ่มทำทีละ 30 ข้อจากคลัง 1,000 ข้อ กดสุ่มชุดใหม่ได้เรื่อย ๆ</p>
+    </a>
+    <a class="card" href="https://jom-pharma.github.io/thai-pharmacy-quiz/" data-k="ข้อสอบ คลัง 3166 ข้อ">
+      <div class="top"><span class="name">คลังข้อสอบ 3,166 ข้อ</span><span class="tag">คลังใหญ่</span></div>
+      <p class="desc">รวมข้อสอบจากชุดที่ 1–5 ทำครบทุกข้อได้ พร้อมแยกตามบท</p>
+    </a>
+    <a class="card" href="https://jom-pharma.github.io/lab-kring/" data-k="แล็ปกริ๊ง ทายสมุนไพร จากภาพ 323">
+      <div class="top"><span class="name">แล็ปกริ๊ง · ทายสมุนไพรจากภาพ</span><span class="tag">323 ข้อ</span></div>
+      <p class="desc">ฝึกทายชื่อสมุนไพรจากรูปที่ถ่ายมาจากแล็ป</p>
+    </a>
+  </div>
+
+  <h2>คู่มือและบทเรียน</h2>
+  <div class="grid" data-group>
+    <a class="card" href="https://jom-pharma.github.io/yasamun-24/" data-k="คู่มือ ตำรับยา 24 ขนาน สามัญประจำบ้าน ยาสามัญ">
+      <div class="top"><span class="name">ตำรับยา 24 ขนาน</span><span class="tag">คู่มือ</span></div>
+      <p class="desc">ยาสามัญประจำบ้านแผนโบราณ 24 ตำรับ · ส่วนประกอบ สรรพคุณ ขนาดยา</p>
+    </a>
+    <a class="card" href="https://jom-pharma.github.io/prung-ya-28/" data-k="ปรุงยา 28 วิธี ชั่งตวงวัด มาตราไทย">
+      <div class="top"><span class="name">ศาสตร์การชั่งตวงวัด &amp; วิธีปรุงยา 28</span><span class="tag">บทที่ 5</span></div>
+      <p class="desc">มาตราไทย–เมตริก–โบราณ และวิธีปรุงยาทั้ง 28 วิธี</p>
+    </a>
+    <a class="card" href="https://jom-pharma.github.io/sarapkhun-phaset/" data-k="สรรพคุณเภสัช บทที่ 3 รสยา 9 รส 10">
+      <div class="top"><span class="name">บทที่ 3 · สรรพคุณเภสัช</span><span class="tag">บทที่ 3</span></div>
+      <p class="desc">รสยา 9 รส + จืด พร้อมตัวยา 104 ชนิด</p>
+    </a>
+    <a class="card" href="https://jom-pharma.github.io/khana-phaset/" data-k="คณาเภสัช บทที่ 4 จุลพิกัด พิกัด มหาพิกัด">
+      <div class="top"><span class="name">บทที่ 4 · คณาเภสัช</span><span class="tag">บทที่ 4</span></div>
+      <p class="desc">จุลพิกัด/พิกัด/มหาพิกัด พร้อมตารางหมุนสัดส่วน</p>
+    </a>
+  </div>
+
+  <h2>งานคลินิก</h2>
+  <div class="grid" data-group>
+    <a class="card" href="https://jom-pharma.github.io/atthawej-herb-guide/" data-k="อัฏฐเวช คลินิก 6 ตำรับ ฝึกทำยา จันทบุรี">
+      <div class="top"><span class="name">ฝึกทำยาที่อัฏฐเวชคลินิก</span><span class="tag clinic">คลินิก</span></div>
+      <p class="desc">๖ ตำรับ · ภาพรวม เบญจผลธาตุ ประสะจันทน์แดง ห้าราก สัตตะโกฐ จันทน์ลีลา ประสะเปราะใหญ่</p>
+    </a>
+  </div>
+
+  <p class="empty" id="empty">ไม่พบแอปที่ค้นหา — ลองพิมพ์สั้นลง</p>
+
+  <div class="foot">
+    <img src="assets/qr.png" alt="QR รวมแอปเรียน" width="120" height="120">
+    <div class="txt">สแกนเพื่อเปิดหน้ารวมนี้บนมือถือ<br><b>jom-pharma.github.io</b><br>
+      ทั้งหมด <span id="count">9</span> แอป · อัปเดตล่าสุด 12 ธ.ค. 2569</div>
+  </div>
+</div>
+
+<script>
+  const q = document.getElementById('q');
+  const empty = document.getElementById('empty');
+  const cards = [...document.querySelectorAll('a.card')];
+  document.getElementById('count').textContent = cards.length;
+  q.addEventListener('input', () => {
+    const t = q.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {
+      const hit = !t || (c.textContent + ' ' + (c.dataset.k || '')).toLowerCase().includes(t);
+      c.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    document.querySelectorAll('[data-group]').forEach(g => {
+      const anyVisible = [...g.querySelectorAll('a.card')].some(c => c.style.display !== 'none');
+      g.previousElementSibling.style.display = anyVisible ? '' : 'none';
+      g.style.display = anyVisible ? '' : 'none';
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  });
+</script>
+</body>
+</html>
