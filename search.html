@@ -68,6 +68,7 @@
       <button data-f="all" aria-pressed="true">ทั้งหมด</button>
       <button data-f="lesson" aria-pressed="false">บทเรียน</button>
       <button data-f="phil" aria-pressed="false">ปรัชญา</button>
+      <button data-f="khamphi" aria-pressed="false">คัมภีร์</button>
       <button data-f="exam" aria-pressed="false">ข้อสอบ 3,501</button>
     </div>
   </div>
@@ -158,6 +159,7 @@ function run() {
     if (filter === 'exam' && e.kind !== 'ข้อสอบ') continue;
     if (filter === 'lesson' && e.kind !== 'บทเรียน') continue;
     if (filter === 'phil' && e.kind !== 'ปรัชญา') continue;
+    if (filter === 'khamphi' && e.kind !== 'คัมภีร์') continue;
     if (!want(e.kind)) continue;
     let sc = score(q, e.t, e.x);
     if (!sc && filter !== 'exam') {
