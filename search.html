@@ -153,7 +153,8 @@ function run() {
   });
   if (QIDX) for (const [si, t, x, u] of QIDX) pool.push({kind: 'ข้อสอบ', src: 'คลังข้อสอบ 3,501', url: u, t, x});
 
-  const want = k => filter === 'all' || filter === k;
+  const KIND = {lesson: 'บทเรียน', phil: 'ปรัชญา', khamphi: 'คัมภีร์', exam: 'ข้อสอบ'};
+    const want = k => filter === 'all' || KIND[filter] === k;
   hits = [];
   for (const e of pool) {
     if (filter === 'exam' && e.kind !== 'ข้อสอบ') continue;
